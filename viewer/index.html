@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moltbot LLM Wiki</title>
+    <link rel="stylesheet" href="/viewer/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Moltbot LLM Wiki</h1>
+        <p>중고차 경매 자동화 지식베이스</p>
+      </div>
+      <label class="search-box">
+        <span>검색</span>
+        <input id="searchInput" type="search" placeholder="입찰, 리스크, MCP">
+      </label>
+    </header>
+
+    <main class="workspace">
+      <aside class="page-list" aria-label="Wiki pages">
+        <div class="list-title">Pages</div>
+        <div id="pageList"></div>
+      </aside>
+
+      <section class="reader" aria-live="polite">
+        <div class="reader-toolbar">
+          <div>
+            <div class="eyebrow" id="pageTags">wiki</div>
+            <h2 id="pageTitle">Loading</h2>
+          </div>
+          <button id="copySlug" type="button" title="Copy slug">Slug</button>
+        </div>
+        <article id="pageContent"></article>
+      </section>
+
+      <section class="graph-panel" aria-label="Knowledge graph">
+        <div class="graph-header">
+          <h2>Graph</h2>
+          <span id="graphStats">0 nodes</span>
+        </div>
+        <canvas id="graphCanvas" width="520" height="420"></canvas>
+        <div id="graphLegend"></div>
+      </section>
+    </main>
+
+    <script src="/viewer/app.js" type="module"></script>
+  </body>
+</html>

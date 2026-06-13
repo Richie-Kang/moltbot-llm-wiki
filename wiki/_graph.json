@@ -1,0 +1,101 @@
+{
+  "nodes": [
+    {
+      "id": "bidding-decision-flow",
+      "title": "입찰 의사결정 흐름",
+      "tags": [
+        "agent",
+        "auction",
+        "automation",
+        "bidding",
+        "risk",
+        "vehicle"
+      ]
+    },
+    {
+      "id": "mcp-wiki-tool-operation",
+      "title": "MCP Wiki Tool 운영",
+      "tags": [
+        "agent",
+        "auction",
+        "automation",
+        "mcp",
+        "risk"
+      ]
+    },
+    {
+      "id": "moltbot-auction-automation",
+      "title": "Moltbot 기반 중고차 경매 자동화 서비스",
+      "tags": [
+        "agent",
+        "auction",
+        "automation",
+        "bidding",
+        "mcp",
+        "pricing",
+        "risk",
+        "vehicle"
+      ]
+    },
+    {
+      "id": "raw-isdzie",
+      "title": "낙찰 후 운송 체크",
+      "tags": [
+        "operation",
+        "vehicle"
+      ]
+    },
+    {
+      "id": "risk-taxonomy",
+      "title": "리스크 분류 기준",
+      "tags": [
+        "agent",
+        "auction",
+        "automation",
+        "bidding",
+        "mcp",
+        "pricing",
+        "risk",
+        "vehicle"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "bidding-decision-flow",
+      "target": "moltbot-auction-automation"
+    },
+    {
+      "source": "bidding-decision-flow",
+      "target": "risk-taxonomy"
+    },
+    {
+      "source": "mcp-wiki-tool-operation",
+      "target": "moltbot-auction-automation"
+    },
+    {
+      "source": "mcp-wiki-tool-operation",
+      "target": "risk-taxonomy"
+    },
+    {
+      "source": "moltbot-auction-automation",
+      "target": "bidding-decision-flow"
+    },
+    {
+      "source": "moltbot-auction-automation",
+      "target": "mcp-wiki-tool-operation"
+    },
+    {
+      "source": "moltbot-auction-automation",
+      "target": "risk-taxonomy"
+    },
+    {
+      "source": "risk-taxonomy",
+      "target": "bidding-decision-flow"
+    },
+    {
+      "source": "risk-taxonomy",
+      "target": "mcp-wiki-tool-operation"
+    }
+  ]
+}
