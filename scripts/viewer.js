@@ -79,5 +79,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Moltbot LLM Wiki viewer: http://localhost:${port}`);
+  console.log(`Agentic LLM Wiki viewer: http://localhost:${port}`);
 });

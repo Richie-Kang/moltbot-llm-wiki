@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.local/moltbot/wiki-page.schema.json",
-  "title": "Moltbot Wiki Page",
+  "$id": "https://example.local/agentic/wiki-page.schema.json",
+  "title": "Agentic Coding Wiki Page",
   "type": "object",
   "required": ["slug", "title", "summary", "tags", "source", "updatedAt"],
   "properties": {

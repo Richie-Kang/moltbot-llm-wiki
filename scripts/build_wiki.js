@@ -8,15 +8,20 @@ const rawDir = path.join(rootDir, "raw");
 const wikiDir = path.join(rootDir, "wiki");
 
 const tagRules = [
-  ["입찰", "bidding"],
-  ["경매", "auction"],
-  ["리스크", "risk"],
-  ["가격", "pricing"],
-  ["시세", "pricing"],
-  ["MCP", "mcp"],
+  ["LLM", "llm"],
+  ["위키", "wiki"],
+  ["Wiki", "wiki"],
   ["Agent", "agent"],
-  ["자동화", "automation"],
-  ["차량", "vehicle"]
+  ["에이전트", "agent"],
+  ["MCP", "mcp"],
+  ["SDD", "sdd"],
+  ["스펙", "spec"],
+  ["Loop", "loop"],
+  ["루프", "loop"],
+  ["검증", "validation"],
+  ["하네스", "harness"],
+  ["Hook", "hook"],
+  ["Skill", "skill"]
 ];
 
 function slugify(input) {
@@ -97,6 +102,12 @@ async function readRawFiles() {
 
 async function build() {
   await fs.mkdir(wikiDir, { recursive: true });
+  const existing = await fs.readdir(wikiDir, { withFileTypes: true });
+  await Promise.all(
+    existing
+      .filter((entry) => entry.isFile() && (entry.name.endsWith(".md") || entry.name.endsWith(".json")))
+      .map((entry) => fs.unlink(path.join(wikiDir, entry.name)))
+  );
   const rawFiles = await readRawFiles();
   const pages = [];
   const titleToSlug = new Map();
@@ -159,7 +170,7 @@ async function build() {
   };
 
   const indexMarkdown = [
-    "# Moltbot LLM Wiki Index",
+    "# Agentic LLM Wiki Index",
     "",
     "이 파일은 `npm run build`로 생성된다.",
     "",

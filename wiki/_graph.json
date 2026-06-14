@@ -1,101 +1,118 @@
 {
   "nodes": [
     {
-      "id": "bidding-decision-flow",
-      "title": "입찰 의사결정 흐름",
+      "id": "agentic-coding-basics",
+      "title": "Agentic Coding Basics",
       "tags": [
         "agent",
-        "auction",
-        "automation",
-        "bidding",
-        "risk",
-        "vehicle"
-      ]
-    },
-    {
-      "id": "mcp-wiki-tool-operation",
-      "title": "MCP Wiki Tool 운영",
-      "tags": [
-        "agent",
-        "auction",
-        "automation",
+        "llm",
+        "loop",
         "mcp",
-        "risk"
+        "validation",
+        "wiki"
       ]
     },
     {
-      "id": "moltbot-auction-automation",
-      "title": "Moltbot 기반 중고차 경매 자동화 서비스",
+      "id": "llm-wiki-pattern",
+      "title": "LLM Wiki Pattern",
       "tags": [
         "agent",
-        "auction",
-        "automation",
-        "bidding",
+        "llm",
+        "loop",
         "mcp",
-        "pricing",
-        "risk",
-        "vehicle"
+        "wiki"
       ]
     },
     {
-      "id": "raw-isdzie",
-      "title": "낙찰 후 운송 체크",
-      "tags": [
-        "operation",
-        "vehicle"
-      ]
-    },
-    {
-      "id": "risk-taxonomy",
-      "title": "리스크 분류 기준",
+      "id": "maintenance-loop",
+      "title": "Maintenance Loop",
       "tags": [
         "agent",
-        "auction",
-        "automation",
-        "bidding",
+        "llm",
+        "loop",
         "mcp",
-        "pricing",
-        "risk",
-        "vehicle"
+        "validation",
+        "wiki"
+      ]
+    },
+    {
+      "id": "mcp-tool-operation",
+      "title": "MCP Tool 운영",
+      "tags": [
+        "agent",
+        "llm",
+        "loop",
+        "mcp",
+        "wiki"
+      ]
+    },
+    {
+      "id": "spec-driven-development",
+      "title": "Spec-Driven Development",
+      "tags": [
+        "agent",
+        "loop",
+        "spec",
+        "validation"
       ]
     }
   ],
   "edges": [
     {
-      "source": "bidding-decision-flow",
-      "target": "moltbot-auction-automation"
+      "source": "agentic-coding-basics",
+      "target": "llm-wiki-pattern"
     },
     {
-      "source": "bidding-decision-flow",
-      "target": "risk-taxonomy"
+      "source": "agentic-coding-basics",
+      "target": "spec-driven-development"
     },
     {
-      "source": "mcp-wiki-tool-operation",
-      "target": "moltbot-auction-automation"
+      "source": "agentic-coding-basics",
+      "target": "mcp-tool-operation"
     },
     {
-      "source": "mcp-wiki-tool-operation",
-      "target": "risk-taxonomy"
+      "source": "agentic-coding-basics",
+      "target": "maintenance-loop"
     },
     {
-      "source": "moltbot-auction-automation",
-      "target": "bidding-decision-flow"
+      "source": "llm-wiki-pattern",
+      "target": "agentic-coding-basics"
     },
     {
-      "source": "moltbot-auction-automation",
-      "target": "mcp-wiki-tool-operation"
+      "source": "llm-wiki-pattern",
+      "target": "mcp-tool-operation"
     },
     {
-      "source": "moltbot-auction-automation",
-      "target": "risk-taxonomy"
+      "source": "llm-wiki-pattern",
+      "target": "maintenance-loop"
     },
     {
-      "source": "risk-taxonomy",
-      "target": "bidding-decision-flow"
+      "source": "maintenance-loop",
+      "target": "agentic-coding-basics"
     },
     {
-      "source": "risk-taxonomy",
-      "target": "mcp-wiki-tool-operation"
+      "source": "maintenance-loop",
+      "target": "llm-wiki-pattern"
+    },
+    {
+      "source": "maintenance-loop",
+      "target": "mcp-tool-operation"
+    },
+    {
+      "source": "mcp-tool-operation",
+      "target": "llm-wiki-pattern"
+    },
+    {
+      "source": "mcp-tool-operation",
+      "target": "maintenance-loop"
+    },
+    {
+      "source": "spec-driven-development",
+      "target": "agentic-coding-basics"
+    },
+    {
+      "source": "spec-driven-development",
+      "target": "maintenance-loop"
     }
   ]
 }

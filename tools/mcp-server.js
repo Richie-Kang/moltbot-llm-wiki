@@ -11,7 +11,7 @@ const rawDir = path.join(rootDir, "raw");
 const tools = [
   {
     name: "wiki_search",
-    description: "Search Moltbot LLM Wiki pages by title, summary, tags, and Markdown body.",
+    description: "Search Agentic LLM Wiki pages by title, summary, tags, and Markdown body.",
     inputSchema: {
       type: "object",
       properties: {
@@ -150,7 +150,7 @@ async function handle(message) {
     return ok(message.id, {
       protocolVersion: "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "moltbot-llm-wiki", version: "1.0.0" }
+      serverInfo: { name: "agentic-llm-wiki", version: "1.0.0" }
     });
   }
 

@@ -1,11 +1,11 @@
 ---
 name: wiki-curator
-description: Maintain this repository's Markdown LLM Wiki by converting raw knowledge items into schema-aligned wiki pages and validating search/viewer output.
+description: Maintain this repository's Agentic Coding Markdown LLM Wiki by converting raw knowledge items into schema-aligned wiki pages and validating search/viewer output.
 ---
 
 # Wiki Curator Skill
 
-Use this skill when adding, reviewing, or reorganizing Moltbot LLM Wiki knowledge.
+Use this skill when adding, reviewing, or reorganizing Agentic Coding LLM Wiki knowledge.
 
 ## Steps
 

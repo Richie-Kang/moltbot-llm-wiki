@@ -1,6 +1,6 @@
-# Moltbot LLM Wiki
+# Agentic LLM Wiki
 
-Moltbot LLM Wiki는 중고차 경매 자동화 서비스 지식을 `raw/` 원문에서 `wiki/` Markdown 페이지로 정리하고, 로컬 뷰어와 MCP Tool로 검색·조회·수정할 수 있게 만든 작은 실행 제품입니다. 외부 API Key가 없어도 동작하며, 처음 보는 사용자가 자기 자료 1건을 넣고 30분 안에 위키 페이지를 확인하는 것을 목표로 합니다.
+Agentic LLM Wiki는 Agentic Coding Basics 자료를 `raw/` 원문에서 `wiki/` Markdown 페이지로 정리하고, 로컬 뷰어와 MCP Tool로 검색·조회·추가할 수 있게 만든 실행 가능한 위키 도구입니다. 외부 API Key가 없어도 동작하며, 처음 보는 사용자가 자기 자료 1건을 넣고 30분 안에 위키 페이지를 확인하는 것을 목표로 합니다.
 
 ## 포함 구성
 
@@ -38,14 +38,17 @@ npm run build
 예시:
 
 ```markdown
-# 입찰 실패 대응 규칙
+# 코드 리뷰 루프
 
 ## 요약
-입찰 실패 원인을 시간 초과, 금액 제한, 차량 리스크 초과로 구분한다.
 
-## 운영 규칙
-- 시간 초과는 재시도 1회까지만 허용한다.
-- 차량 리스크 초과는 즉시 보류한다.
+Agent가 구현한 변경을 diff, 테스트, 화면 확인 순서로 검증한다.
+
+## 절차
+
+- 변경 파일을 확인한다.
+- 테스트나 빌드를 실행한다.
+- 실패 항목은 다음 작업 루프로 넘긴다.
 ```
 
 ## MCP Tool 목록
@@ -85,7 +88,9 @@ wiki_ingest_raw로 raw 항목을 추가하고, wiki_search로 새 페이지가 �
 
 ```bash
 npm run build
-node tools/mcp-server.js
+node --check scripts/build_wiki.js
+node --check scripts/viewer.js
+node --check tools/mcp-server.js
 ```
 
 MCP 서버 수동 확인 예:
@@ -93,11 +98,11 @@ MCP 서버 수동 확인 예:
 ```json
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
 {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
-{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"wiki_search","arguments":{"query":"입찰","limit":3}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"wiki_search","arguments":{"query":"MCP","limit":3}}}
 ```
 
-뷰어 확인은 `npm run serve` 후 `http://localhost:4173`에서 검색창에 `입찰` 또는 `MCP`를 입력해 수행합니다.
+뷰어 확인은 `npm run serve` 후 `http://localhost:4173`에서 검색창에 `SDD`, `MCP`, `Loop`를 입력해 수행합니다.
 
 ## 프로젝트 범위
 
-이 저장소의 기본 지식 도메인은 Moltbot 기반 중고차 경매 자동화입니다. 차량 수집, 가격 산정, 입찰 정책, 리스크 관리, 낙찰 후 업무를 작은 위키 페이지로 나누고, 에이전트가 이 문서를 읽어 운영 판단을 보조하는 흐름을 대상으로 합니다.
+이 저장소의 기본 지식 도메인은 Agentic Coding Basics입니다. LLM Wiki Pattern, Spec-Driven Development, MCP Tool 운영, Maintenance Loop를 작은 위키 페이지로 나누고, 에이전트가 이 문서를 읽어 작업 판단과 검증을 보조하는 흐름을 대상으로 합니다.

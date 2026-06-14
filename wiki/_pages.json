@@ -1,94 +1,98 @@
 [
   {
-    "slug": "bidding-decision-flow",
-    "title": "입찰 의사결정 흐름",
-    "summary": "입찰 의사결정은 후보 등록, 리스크 판정, 목표가 계산, 자동화 가능 여부 판단, 승인 또는 보류의 5단계로 구성된다. 이 흐름은 Moltbot Agent가 반복 업무를 도와도 최종 책임 지점을 사람이 추적할 수 있도록 설계된다.",
+    "slug": "agentic-coding-basics",
+    "title": "Agentic Coding Basics",
+    "summary": "Agentic Coding은 LLM에게 단순 코드 작성을 맡기는 방식이 아니라, 목표, 제약, 검증 기준, 작업 루프를 명시해 에이전트가 반복적으로 구현하고 점검하게 만드는 개발 방식이다. 이 위키는 Agentic Coding Basics 자료를 작은 Markdown 페이지로 나누고, 에이전트가 MCP Tool로 검색할 수 있게 제공한다.",
     "tags": [
       "agent",
-      "auction",
-      "automation",
-      "bidding",
-      "risk",
-      "vehicle"
-    ],
-    "source": "raw/bidding_decision_flow.md",
-    "links": [
-      "Moltbot 기반 중고차 경매 자동화 서비스",
-      "리스크 분류 기준"
-    ],
-    "updatedAt": "2026-06-13"
-  },
-  {
-    "slug": "mcp-wiki-tool-operation",
-    "title": "MCP Wiki Tool 운영",
-    "summary": "MCP Wiki Tool은 Agent가 위키 지식을 직접 검색하고, 특정 페이지를 읽고, raw 지식 항목을 추가하고, 페이지 관계 그래프를 확인하도록 연결하는 로컬 도구다. API Key를 직접 코드에 넣지 않고 파일 기반 지식베이스와 subprocess 실행 흐름을 사용한다.",
-    "tags": [
-      "agent",
-      "auction",
-      "automation",
+      "llm",
+      "loop",
       "mcp",
-      "risk"
+      "validation",
+      "wiki"
     ],
-    "source": "raw/mcp_wiki_tool_operation.md",
+    "source": "raw/agentic_coding_basics.md",
     "links": [
-      "Moltbot 기반 중고차 경매 자동화 서비스",
-      "리스크 분류 기준"
+      "LLM Wiki Pattern",
+      "Spec-Driven Development",
+      "MCP Tool 운영",
+      "Maintenance Loop"
     ],
-    "updatedAt": "2026-06-13"
+    "updatedAt": "2026-06-14"
   },
   {
-    "slug": "moltbot-auction-automation",
-    "title": "Moltbot 기반 중고차 경매 자동화 서비스",
-    "summary": "Moltbot은 중고차 경매 업무에서 차량 후보 수집, 리스크 필터링, 목표가 산정, 입찰 실행 보조, 낙찰 후 업무 체크리스트를 하나의 에이전트형 위키와 도구로 연결하는 서비스다. 핵심 목표는 사람이 반복적으로 확인하던 경매 판단 근거를 구조화하고, Agent가 MCP Tool을 통해 필요한 정보를 조회하도록 만드는 것이다.",
+    "slug": "llm-wiki-pattern",
+    "title": "LLM Wiki Pattern",
+    "summary": "LLM Wiki Pattern은 LLM이 장기 작업에서 참고할 수 있는 Markdown 기반 지식베이스를 만드는 방식이다. raw 자료를 그대로 두고, 개념별 wiki 페이지, 스키마, 인덱스, 링크 그래프를 생성해 사람이 읽기 쉽고 에이전트가 검색하기 쉬운 구조를 만든다.",
     "tags": [
       "agent",
-      "auction",
-      "automation",
-      "bidding",
+      "llm",
+      "loop",
       "mcp",
-      "pricing",
-      "risk",
-      "vehicle"
+      "wiki"
     ],
-    "source": "raw/moltbot_auction_automation.md",
+    "source": "raw/llm_wiki_pattern.md",
     "links": [
-      "입찰 의사결정 흐름",
-      "MCP Wiki Tool 운영",
-      "리스크 분류 기준"
+      "페이지 제목",
+      "Agentic Coding Basics",
+      "MCP Tool 운영",
+      "Maintenance Loop"
     ],
-    "updatedAt": "2026-06-13"
+    "updatedAt": "2026-06-14"
   },
   {
-    "slug": "raw-isdzie",
-    "title": "낙찰 후 운송 체크",
-    "summary": "낙찰 후 운송사는 비용, 인수 가능 시간, 차량 상태 확인 가능 여부를 기준으로 선택한다.",
-    "tags": [
-      "operation",
-      "vehicle"
-    ],
-    "source": "raw/raw-isdzie.md",
-    "links": [],
-    "updatedAt": "2026-06-13"
-  },
-  {
-    "slug": "risk-taxonomy",
-    "title": "리스크 분류 기준",
-    "summary": "중고차 경매 자동화의 리스크는 가격, 차량 상태, 절차, 시스템 네 가지로 분류한다. Agent는 리스크 분류를 바탕으로 자동 입찰 가능 여부를 판단하지만, 고위험 항목은 반드시 사람 승인으로 넘긴다.",
+    "slug": "maintenance-loop",
+    "title": "Maintenance Loop",
+    "summary": "Maintenance Loop는 raw 자료 추가, wiki 빌드, 검색 검증, 화면 검증, 규칙 보정으로 이어지는 반복 관리 절차다. Agentic Coding에서는 구현이 끝난 뒤에도 지식베이스가 검색 가능하고 검증 가능한 상태인지 확인해야 한다.",
     "tags": [
       "agent",
-      "auction",
-      "automation",
-      "bidding",
+      "llm",
+      "loop",
       "mcp",
-      "pricing",
-      "risk",
-      "vehicle"
+      "validation",
+      "wiki"
     ],
-    "source": "raw/risk_taxonomy.md",
+    "source": "raw/maintenance_loop.md",
     "links": [
-      "입찰 의사결정 흐름",
-      "MCP Wiki Tool 운영"
+      "Agentic Coding Basics",
+      "LLM Wiki Pattern",
+      "MCP Tool 운영"
     ],
-    "updatedAt": "2026-06-13"
+    "updatedAt": "2026-06-14"
+  },
+  {
+    "slug": "mcp-tool-operation",
+    "title": "MCP Tool 운영",
+    "summary": "MCP Tool은 에이전트가 파일 시스템과 지식베이스를 정해진 인터페이스로 다루게 하는 연결 계층이다. 이 프로젝트에서는 위키 검색, 페이지 조회, 그래프 조회, raw 자료 추가 기능을 MCP 서버로 제공한다.",
+    "tags": [
+      "agent",
+      "llm",
+      "loop",
+      "mcp",
+      "wiki"
+    ],
+    "source": "raw/mcp_tool_operation.md",
+    "links": [
+      "LLM Wiki Pattern",
+      "Maintenance Loop"
+    ],
+    "updatedAt": "2026-06-14"
+  },
+  {
+    "slug": "spec-driven-development",
+    "title": "Spec-Driven Development",
+    "summary": "Spec-Driven Development는 구현 전에 목표, 범위, 입출력, 완료 기준을 명시하고, 그 사양을 기준으로 에이전트 작업을 검증하는 방식이다. Agentic Coding에서 스펙은 에이전트에게 작업 방향을 주는 동시에 사람이 결과를 평가하는 기준이 된다.",
+    "tags": [
+      "agent",
+      "loop",
+      "spec",
+      "validation"
+    ],
+    "source": "raw/spec_driven_development.md",
+    "links": [
+      "Agentic Coding Basics",
+      "Maintenance Loop"
+    ],
+    "updatedAt": "2026-06-14"
   }
 ]

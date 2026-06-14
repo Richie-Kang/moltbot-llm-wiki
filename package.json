@@ -1,8 +1,8 @@
 {
-  "name": "moltbot-llm-wiki",
+  "name": "agentic-llm-wiki",
   "version": "1.0.0",
   "private": false,
-  "description": "Markdown-first LLM Wiki with a local MCP server and viewer for used-car auction automation knowledge.",
+  "description": "Markdown-first LLM Wiki with a local MCP server and viewer for Agentic Coding Basics knowledge.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build_wiki.js",
